@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lacerda — Reels (composição)</title>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;src:url(../assets/fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../assets/fonts/instrument-serif-italic.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:200 800;src:url(../assets/fonts/manrope.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#f4eee2}
+.g{font-style:italic;color:transparent;background:linear-gradient(115deg,#f9edc7,#dcbb78 40%,#b08a45 65%,#efd79c);-webkit-background-clip:text;background-clip:text;padding-right:.06em}
+
+/* brilho dourado bem sutil atrás do logo */
+#glow{position:absolute;left:50%;top:-260px;width:1100px;height:900px;margin-left:-550px;background:radial-gradient(closest-side,rgba(217,183,114,.16),transparent);opacity:0;animation:fade 1.6s .1s forwards}
+#logo{position:absolute;left:50%;top:112px;width:236px;margin-left:-118px;opacity:0;transform:translateY(20px) scale(.94);animation:logoIn 1.3s .15s cubic-bezier(.22,1,.36,1) forwards;filter:drop-shadow(0 0 30px rgba(217,183,114,.35))}
+@keyframes logoIn{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- desktop ---------- */
+#desk{position:absolute;left:90px;top:340px;width:900px;height:608px;border-radius:20px;overflow:hidden;background:#111;border:1px solid rgba(217,183,114,.4);
+  box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(217,183,114,.25);opacity:0;transform:translateY(70px) scale(.97);animation:devIn 1.2s .55s cubic-bezier(.22,1,.36,1) forwards}
+#bar{height:46px;background:linear-gradient(#1c1914,#14110d);display:flex;align-items:center;gap:9px;padding:0 18px;border-bottom:1px solid rgba(217,183,114,.18)}
+#bar i{width:12px;height:12px;border-radius:50%;background:#3a3329}
+#bar i:nth-child(1){background:#c9605a}#bar i:nth-child(2){background:#d6a84f}#bar i:nth-child(3){background:#6a9d5b}
+#url{margin:0 auto;transform:translateX(-26px);width:430px;height:28px;border-radius:14px;background:#0a0908;border:1px solid rgba(217,183,114,.2);font-size:14px;font-weight:600;letter-spacing:.02em;color:#b9ae98;display:flex;align-items:center;justify-content:center}
+#url span{margin-right:8px}
+#url b{color:#d9b772}
+#dscreen{position:relative;width:900px;height:562.5px;overflow:hidden;background:#0a0908}
+#fd{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform:scale(.625);transform-origin:0 0}
+
+/* ---------- celular ---------- */
+#phone{position:absolute;left:645px;top:975px;width:345px;height:722px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#2a251d,#0d0b08);border:1px solid rgba(217,183,114,.5);
+  box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 90px -20px rgba(217,183,114,.25);opacity:0;transform:translateY(90px) scale(.97);animation:devIn 1.2s .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes devIn{to{opacity:1;transform:none}}
+#mscreen{position:relative;width:323px;height:700px;border-radius:42px;overflow:hidden;background:#0a0908}
+#fm{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(.8294);transform-origin:0 0}
+#notch{position:absolute;left:50%;top:9px;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#000;z-index:3}
+
+/* ---------- legendas ---------- */
+#cap{position:absolute;left:90px;top:1040px;width:510px}
+.cap{position:absolute;left:0;top:0;width:100%;opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.cap.on{opacity:1;transform:none}
+.cap small{display:block;font-size:22px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#d9b772;margin-bottom:16px}
+.cap h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:84px;line-height:.98;letter-spacing:-.02em}
+.cap p{margin-top:20px;font-size:27px;line-height:1.45;color:#a9a193;max-width:470px}
+#sync{position:absolute;left:90px;top:1560px;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#6f685c;opacity:0;animation:fade 1s 2s forwards}
+#sync i{width:10px;height:10px;border-radius:50%;background:#d9b772;box-shadow:0 0 0 0 rgba(217,183,114,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* ---------- CTA final ---------- */
+#end{position:absolute;left:90px;top:1030px;width:520px;opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+#end.on{opacity:1;transform:none}
+#end small{display:block;font-size:22px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#d9b772;margin-bottom:16px}
+#end h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:80px;line-height:1;letter-spacing:-.02em}
+#end .btn{display:inline-flex;align-items:center;gap:14px;margin-top:32px;height:84px;padding:0 38px;border-radius:999px;color:#1a1307;font-weight:800;font-size:28px;background:linear-gradient(115deg,#f9edc7,#dcbb78 45%,#b08a45 70%,#efd79c);box-shadow:0 20px 60px -14px rgba(217,183,114,.7)}
+#end .btn svg{width:36px;height:36px;fill:#1a1307}
+#end .url{margin-top:24px;font-size:26px;font-weight:600;color:#a9a193;letter-spacing:.02em}
+#end .url b{color:#f4eee2}
+
+/* ---------- cursor e toque ---------- */
+#cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:20;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));transition:opacity .4s}
+#cur svg{width:100%;height:100%;transition:transform .15s}
+#cur.press svg{transform:scale(.82)}
+.ring{position:absolute;z-index:19;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:3px solid #f6e7bd;background:rgba(217,183,114,.25);pointer-events:none;animation:ring .7s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+.touch{position:absolute;z-index:19;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(246,231,189,.55);border:2px solid rgba(255,255,255,.8);pointer-events:none;animation:touch .75s ease-out forwards}
+@keyframes touch{0%{transform:scale(.4);opacity:0}25%{opacity:1;transform:scale(.9)}100%{transform:scale(1.35);opacity:0}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<img id="logo" src="../assets/img/logo.webp" alt="Lacerda Contabilidade">
+
+<div id="desk">
+  <div id="bar"><i></i><i></i><i></i><div id="url"><span>🔒</span><b>contabilidadelacerda</b>.com.br</div></div>
+  <div id="dscreen"><iframe id="fd" title="Desktop"></iframe></div>
+</div>
+
+<div id="phone"><div id="notch"></div><div id="mscreen"><iframe id="fm" title="Mobile"></iframe></div></div>
+
+<div id="cap"></div>
+<div id="sync"><i></i>Desktop e celular em sincronia</div>
+
+<div id="end">
+  <small>Novo site no ar</small>
+  <h2>Fale com o <span class="g">contador Alex</span></h2>
+  <div class="btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>(51) 99247-8138</div>
+  <div class="url"><b>contabilidadelacerda.com.br</b></div>
+</div>
+
+<div id="cur"><svg viewBox="0 0 24 24"><path d="M4 2.5v17l4.6-4.1 3 6.9 3-1.3-3-6.8 6.4-.4z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const fd = $('#fd'), fm = $('#fm'), cur = $('#cur'), capBox = $('#cap');
+  const SITE = '../index.html';
+  // geometria: origem da tela de cada dispositivo no palco 1080x1920
+  const DESK = { x: 90, y: 340 + 46, s: 900 / 1440 };
+  const MOB = { x: 645 + 11, y: 975 + 11, s: 323 / 390 };
+  const W = { d: () => fd.contentWindow, m: () => fm.contentWindow };
+  const q = (w, sel) => w.document.querySelector(sel);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  /* ---------- legendas ---------- */
+  const CAPS = [
+    ['01', 'Hero interativo', 'Números flutuantes e um medalhão 3D que responde ao mouse.', 1.9, 5.0],
+    ['02', 'Desde <span class="g">2009</span>', 'Mais de 100 empresas parceiras em Canoas e região.', 5.5, 8.1],
+    ['03', 'Sobre <span class="g">nós</span>', 'O texto acende conforme você rola a página.', 8.3, 12.0],
+    ['04', 'Serviços em <span class="g">um toque</span>', 'Explore cada área e converse direto no WhatsApp.', 12.2, 19.0],
+    ['05', 'Diagnóstico em <span class="g">3 perguntas</span>', 'Sugere os serviços certos e já monta a mensagem para o contador.', 19.6, 30.7],
+    ['06', 'Clientes que <span class="g">confiam</span>', 'Empresas parceiras desde o começo.', 31.1, 34.9],
+    ['07', 'Fale <span class="g">direto</span>', 'Endereço, mapa, WhatsApp e formulário num só lugar.', 35.3, 38.9]
+  ];
+  CAPS.forEach(([n, h, p]) => {
+    const d = document.createElement('div'); d.className = 'cap';
+    d.innerHTML = `<small>${n} · Novo site</small><h2>${h}</h2><p>${p}</p>`; capBox.append(d);
+  });
+  const capEls = [...capBox.children];
+
+  /* ---------- scroll sincronizado ---------- */
+  const tweens = [];
+  const docTop = (w, sel) => { const e = q(w, sel); return w.scrollY + e.getBoundingClientRect().top; };
+  // leva o elemento `sel` até a fração `frac` da altura da viewport (0 = topo)
+  const scrollBoth = (sel, frac, dur, now, extra = {}) => {
+    ['d', 'm'].forEach(k => {
+      const w = W[k](); const f = extra[k] ?? frac;
+      const to = Math.max(0, docTop(w, sel) - w.innerHeight * f);
+      tweens.push({ w, from: w.scrollY, to, t0: now, dur });
+    });
+  };
+  const driftBoth = (dd, dm, dur, now) => {
+    [['d', dd], ['m', dm]].forEach(([k, dy]) => { const w = W[k](); tweens.push({ w, from: w.scrollY, to: w.scrollY + dy, t0: now, dur }); });
+  };
+
+  /* ---------- cursor (desktop) e toque (celular) ---------- */
+  const cv = { x: 1100, y: 160 };
+  let cmove = null;
+  const toStage = (dev, x, y) => ({ x: dev.x + x * dev.s, y: dev.y + y * dev.s });
+  const fire = (w, x, y, type = 'pointermove') => {
+    const el = w.document.elementFromPoint(x, y) || w.document.body;
+    el.dispatchEvent(new w.PointerEvent(type, { clientX: x, clientY: y, bubbles: true, pointerType: 'mouse' }));
+  };
+  const cursorTo = (x, y, dur, now) => { cmove = { x0: cv.x, y0: cv.y, x1: x, y1: y, t0: now, dur }; cur.style.opacity = 1; };
+  const centerOf = (w, sel) => { const r = q(w, sel).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const place = (el, p) => { el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; };
+  const pop = (cls, p) => { const e = document.createElement('div'); e.className = cls; place(e, p); document.body.append(e); setTimeout(() => e.remove(), 900); };
+
+  // cursor vai até o elemento do desktop e clica
+  const clickDesk = (sel, now, travel = .8) => {
+    const w = W.d(); const c = centerOf(w, sel);
+    cursorTo(c.x, c.y, travel, now);
+    setTimeout(() => {
+      cur.classList.add('press'); pop('ring', toStage(DESK, c.x, c.y));
+      setTimeout(() => { cur.classList.remove('press'); q(w, sel).click(); }, 120);
+    }, travel * 1000 + 40);
+  };
+  // toque no elemento do celular
+  const tapMob = (sel, delayMs = 0) => setTimeout(() => {
+    const w = W.m(); const c = centerOf(w, sel);
+    pop('touch', toStage(MOB, c.x, c.y));
+    setTimeout(() => q(w, sel).click(), 170);
+  }, delayMs);
+  // ação espelhada: cursor clica no desktop + toque no celular, ao mesmo tempo
+  const both = (selD, selM, now, travel = .8) => { clickDesk(selD, now, travel); tapMob(selM, travel * 1000 + 40); };
+
+  /* ---------- linha do tempo ---------- */
+  const A = []; const at = (t, fn) => A.push([t, fn]);
+
+  at(.7, () => { fd.src = SITE; fm.src = SITE; });
+
+  // 01 — hero: cursor passeia pelo medalhão (tilt/brilho) e as páginas descem um pouco
+  at(2.1, n => cursorTo(1060, 300, .7, n));
+  at(2.9, n => cursorTo(1180, 520, .9, n));
+  at(3.9, n => cursorTo(900, 560, .9, n));
+  at(4.7, n => cursorTo(1000, 380, .6, n));
+  at(3.0, n => driftBoth(120, 330, 1.9, n));
+
+  // 02 — números
+  at(5.2, n => { scrollBoth('#numeros', .30, 1.5, n, { m: .22 }); cur.style.opacity = 0; });
+
+  // 03 — sobre: o texto acende conforme rola
+  at(7.9, n => scrollBoth('.scrub', .86, 1.4, n));
+  at(9.5, n => scrollBoth('.scrub', .22, 2.7, n));
+
+  // 04 — serviços: cliques espelhados
+  at(12.1, n => scrollBoth('.svc__list', .14, 1.4, n, { m: .12 }));
+  at(13.8, n => both('#tab-fiscal', '#tab-fiscal', n));
+  at(15.6, n => both('#tab-ir', '#tab-ir', n));
+  at(17.4, n => both('#tab-consultoria', '#tab-consultoria', n));
+
+  // 05 — menu: no desktop clica em "Diagnóstico"; no celular abre o menu e toca no item
+  at(19.0, n => { clickDesk('#menu a[href="#diagnostico"]', n, .9); tapMob('.burger', 500); });
+  at(20.5, () => tapMob('#menu a[href="#diagnostico"]', 0));
+  at(22.0, n => scrollBoth('#quiz', .20, 1.2, n, { m: .16 }));
+  at(23.6, n => both('.opt:nth-child(2)', '.opt:nth-child(2)', n));
+  at(25.4, n => both('.opt:nth-child(2)', '.opt:nth-child(2)', n));
+  at(27.2, n => both('.opt:nth-child(1)', '.opt:nth-child(1)', n));
+
+  // 06 — clientes
+  at(31.0, n => { scrollBoth('.marquee', .34, 1.5, n, { m: .30 }); cur.style.opacity = 0; });
+
+  // 07 — contato
+  at(35.1, n => scrollBoth('.contact__grid', .12, 1.6, n, { m: .10 }));
+  at(36.9, n => driftBoth(260, 420, 1.8, n));
+  at(39.1, () => $('#end').classList.add('on'));
+  at(39.1, () => { $('#sync').style.transition = 'opacity .5s'; $('#sync').style.opacity = 0; });
+
+  const END = 42.9;
+  A.sort((a, b) => a[0] - b[0]);
+
+  /* ---------- motor ---------- */
+  let t0 = null, idx = 0;
+  const inject = f => f.addEventListener('load', () => { try { const s = f.contentDocument.createElement('style'); s.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}'; f.contentDocument.head.append(s); } catch (_) {} });
+  inject(fd); inject(fm);
+
+  const tick = now => {
+    if (t0 === null) { t0 = now; window.__t0 = Date.now(); }
+    const t = (now - t0) / 1000;
+    while (idx < A.length && A[idx][0] <= t) { try { A[idx][1](t); } catch (e) { console.warn('ação falhou', A[idx][0], e.message); } idx++; }
+
+    // legendas
+    CAPS.forEach((c, i) => capEls[i].classList.toggle('on', t >= c[3] && t < c[4] && !$('#end').classList.contains('on')));
+
+    // scroll
+    for (let i = tweens.length - 1; i >= 0; i--) {
+      const tw = tweens[i]; const p = Math.min(1, (t - tw.t0) / tw.dur);
+      tw.w.scrollTo({ top: tw.from + (tw.to - tw.from) * ease(p), behavior: 'instant' });
+      if (p >= 1) tweens.splice(i, 1);
+    }
+
+    // cursor
+    if (cmove) {
+      const p = Math.min(1, (t - cmove.t0) / cmove.dur), e = easeOut(p);
+      cv.x = cmove.x0 + (cmove.x1 - cmove.x0) * e; cv.y = cmove.y0 + (cmove.y1 - cmove.y0) * e;
+      try { fire(W.d(), cv.x, cv.y); } catch (_) {}
+      if (p >= 1) cmove = null;
+    }
+    const sp = toStage(DESK, cv.x, cv.y); cur.style.transform = `translate(${sp.x - 4}px,${sp.y - 3}px)`;
+
+    if (t < END) requestAnimationFrame(tick); else window.__done = true;
+  };
+  window.__start = () => requestAnimationFrame(tick);
+  window.__END = END;
+})();
+</script>
+</body>
+</html>
