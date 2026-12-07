@@ -11,6 +11,7 @@
 html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#f4eee2}
 .g{font-style:italic;color:transparent;background:linear-gradient(115deg,#f9edc7,#dcbb78 40%,#b08a45 65%,#efd79c);-webkit-background-clip:text;background-clip:text;padding-right:.06em}
 
+body:not(.go) :is(#glow,#logo,#desk,#phone,#sync){animation-play-state:paused}
 /* brilho dourado bem sutil atrás do logo */
 #glow{position:absolute;left:50%;top:-260px;width:1100px;height:900px;margin-left:-550px;background:radial-gradient(closest-side,rgba(217,183,114,.16),transparent);opacity:0;animation:fade 1.6s .1s forwards}
 #logo{position:absolute;left:50%;top:112px;width:236px;margin-left:-118px;opacity:0;transform:translateY(20px) scale(.94);animation:logoIn 1.3s .15s cubic-bezier(.22,1,.36,1) forwards;filter:drop-shadow(0 0 30px rgba(217,183,114,.35))}
@@ -218,7 +219,7 @@ html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family
 
   const tick = now => {
     if (t0 === null) { t0 = now; window.__t0 = Date.now(); }
-    const t = (now - t0) / 1000;
+    const t = (now - t0) / 1000; window.__t = t;
     while (idx < A.length && A[idx][0] <= t) { try { A[idx][1](t); } catch (e) { console.warn('ação falhou', A[idx][0], e.message); } idx++; }
 
     // legendas
@@ -242,7 +243,7 @@ html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family
 
     if (t < END) requestAnimationFrame(tick); else window.__done = true;
   };
-  window.__start = () => requestAnimationFrame(tick);
+  window.__start = () => { document.body.classList.add('go'); requestAnimationFrame(tick); };
   window.__END = END;
 })();
 </script>
