@@ -1,5 +1,5 @@
 // Renderização determinística quadro a quadro (BeginFrame + relógio virtual) em alta resolução.
-// Uso: node render.js <audio.wav> <saida.mp4> [fps=30] [escala=2] [limite_de_quadros]
+// Uso: [PAGE=natal.html] node render.js <audio.wav> <saida.mp4> [fps=30] [escala=2] [limite_de_quadros]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const [audio, outFile, FPS_ = '30', DSF_ = '2', LIMIT_ = ''] = process.argv.slice(2);
@@ -15,7 +15,7 @@ const FPS = +FPS_, DSF = +DSF_, STEP = 1000 / FPS;
   p.on('pageerror', e => console.log('[pageerror]', e.message));
   const cdp = await ctx.newCDPSession(p);
   await cdp.send('HeadlessExperimental.enable');
-  await p.goto('http://localhost:8765/video/compose.html', { waitUntil: 'load', timeout: 30000 });
+  await p.goto('http://localhost:8765/video/' + (process.env.PAGE || 'compose.html'), { waitUntil: 'load', timeout: 30000 });
 
   let ticks = 1000, base = null, elapsed = 0;   // base = origem do relógio virtual (ms)
   const beginFrame = async () => {

@@ -18,3 +18,16 @@ Para mudar tempos e ações, edite a seção "linha do tempo" em `compose.html`.
 Para trocar a música, passe outro `.wav`/`.mp3` no lugar de `trilha_n.wav`.
 
 `record.js` é o gravador antigo em tempo real (gera .webm de baixa qualidade); mantido só como referência.
+
+## Reels de Natal (`natal.html`)
+
+Papai Noel puxa a cortina e revela a árvore de números dourada com a mensagem de boas festas.
+Mesma técnica: tudo é função do tempo (`window.__render(t)`), renderizado quadro a quadro.
+
+```bash
+python3 -m http.server 8765                           # na raiz do repositório
+python3 video/natal_trilha.py natal.wav 16.4          # trilha original ("We Wish You a Merry Christmas", domínio público)
+ffmpeg -i natal.wav -af loudnorm=I=-14.5:TP=-1.5:LRA=9:linear=true -ar 48000 natal_n.wav
+PAGE=natal.html node video/render.js natal_n.wav video/natal-lacerda-reels.mp4 30 2
+```
+Para pré-visualizar um instante: abra `natal.html` e rode `__seek(4.5)` no console.
