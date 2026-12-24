@@ -87,17 +87,31 @@ def thump(t0, vel=1.0):
     n = rng.standard_normal(len(t)); n = np.convolve(n, np.ones(40)/40, "same") * np.exp(-t*14) * 4
     put((s + .5*n) * vel, t0, 0, .55)
 
-# ---------- introdução: pad que cresce + guizos + cortina ----------
-put(pad([43, 55, 59, 62, 67], 4.4, att=2.4), 0.0, 0, .17)
-jt = .15
-while jt < 4.7:
-    k = np.clip(1 - abs(jt - 2.8) / 3.2, .25, 1)
-    jingle(jt, .5 * k, hits=int(5 + 4*k), spread=.15)
-    jt += .17 + .03 * rng.random()
-whoosh(1.55, 3.6, 2.9)
-thump(.95, .8); thump(1.7, 1.0); thump(2.05, .6)
-for k, m in enumerate([67, 71, 74, 79]):                     # arpejo ascendente quando a cortina cede
-    put(celesta(m, .6, .8), 2.1 + k*.2, -.2 + k*.13, .09)
+# ---------- introdução: pad suave + trenó passando (guizos panoramizados, whoosh no centro) ----------
+T_S0, T_S1 = .3, 4.1                                 # mesmo voo do vídeo
+def sleigh_pan(t):
+    u = np.clip((t - T_S0) / (T_S1 - T_S0), 0, 1); e = .78*u + .22*(.5 - .5*np.cos(np.pi*u))
+    return float(np.clip(((-570 + 2310*e) - 540) / 760, -1, 1))
+put(pad([43, 55, 59, 62, 67], 4.6, att=2.4), 0.0, 0, .15)
+jt = T_S0
+while jt < T_S1 + .2:
+    near = 1 - min(1, abs(jt - 2.2) / 2.2)           # mais alto perto do centro
+    k = .25 + .75 * near
+    pan = .85 * sleigh_pan(jt)
+    n = 5 + int(4 * near)
+    for h in range(n):
+        tt_ = tt(.16); fs = rng.uniform(3600, 8200, 5)
+        sg = sum(np.sin(2*np.pi*f*tt_ + rng.uniform(0, 6.28)) for f in fs)
+        nz = rng.standard_normal(len(tt_)); nz = nz - np.convolve(nz, np.ones(5)/5, "same")
+        sig = (sg*.18 + nz*.5) * np.exp(-tt_*34) * (1 - np.exp(-tt_*3000))
+        put(sig, jt + h*.15/n + rng.uniform(0, .008), pan, .55 * k * (.7 + .3*rng.random()))
+    jt += .15 + .03 * rng.random()
+whoosh(1.2, 2.6, 2.2)
+for k in range(14):                                  # faíscas do rastro
+    tk = .8 + k * .25
+    put(bell_hit(hz(88 + (k * 7) % 14), .6, .6), tk, .8 * sleigh_pan(tk), .045)
+for k, m in enumerate([67, 71, 74, 79]):             # arpejo quando a cena aparece
+    put(celesta(m, .6, .8), 3.4 + k*.2, -.2 + k*.13, .09)
 
 # ---------- melodia (We Wish You a Merry Christmas) ----------
 D4, E4, Fs4, G4, A4, B4, C5 = 62, 64, 66, 67, 69, 71, 72

@@ -10,11 +10,11 @@
 *{box-sizing:border-box;margin:0}
 html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#f4eee2}
 body.seek *{transition:none!important}
-#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 30%,#1a1408 0%,#0b0906 55%,#000 100%)}
-#glow{position:absolute;left:50%;top:60px;width:1200px;height:1200px;margin-left:-600px;background:radial-gradient(closest-side,rgba(217,183,114,.20),rgba(217,183,114,.06) 55%,transparent);}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 30%,#1a1408 0%,#0b0906 55%,#000 100%);opacity:0}
+#glow{opacity:0;position:absolute;left:50%;top:60px;width:1200px;height:1200px;margin-left:-600px;background:radial-gradient(closest-side,rgba(217,183,114,.20),rgba(217,183,114,.06) 55%,transparent);}
 canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
-#cur{width:1080px;height:1920px}
-#logo{position:absolute;left:50%;top:128px;width:250px;margin-left:-125px;filter:drop-shadow(0 0 30px rgba(217,183,114,.38))}
+#logo{opacity:0;position:absolute;left:50%;top:128px;width:250px;margin-left:-125px;filter:drop-shadow(0 0 30px rgba(217,183,114,.38))}
 
 #txt{position:absolute;left:0;top:0;width:1080px;text-align:center}
 .g{font-style:italic;color:transparent;background:linear-gradient(115deg,#f9edc7,#dcbb78 40%,#b08a45 65%,#efd79c);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
@@ -33,11 +33,12 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #foot span{display:block;margin-top:12px;font-size:20px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8d8576}
 #foot b{display:block;margin-top:8px;font-size:25px;font-weight:600;letter-spacing:.03em;color:#d9b772}
 
-#santa{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#fly{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;filter:drop-shadow(0 0 16px rgba(240,200,120,.38))}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="bg"></div>
   <div id="glow"></div>
   <canvas id="back" width="2160" height="3840"></canvas>
   <img id="logo" src="../assets/img/logo.webp" alt="Lacerda Contabilidade">
@@ -48,73 +49,16 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
     <div id="foot"><i></i><em>Obrigado por confiar em nós.</em><span>Lacerda Contabilidade · Canoas — RS</span><b>contabilidadelacerda.com.br</b></div>
   </div>
   <canvas id="front" width="2160" height="3840"></canvas>
-  <canvas id="cur" width="720" height="1280"></canvas>
 
-  <svg id="santa" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <svg id="fly" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0222a"/><stop offset=".6" stop-color="#c8141c"/><stop offset="1" stop-color="#8f0d14"/></linearGradient>
-      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9edc7"/><stop offset=".45" stop-color="#dcbb78"/><stop offset="1" stop-color="#b08a45"/></linearGradient>
-      <radialGradient id="gSkin" cx=".35" cy=".4" r=".8"><stop offset="0" stop-color="#f7cfb5"/><stop offset="1" stop-color="#e3a98b"/></radialGradient>
-      <radialGradient id="gBunch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a0a10"/><stop offset="1" stop-color="#b30f18"/></radialGradient>
+      <linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0cd"/><stop offset=".5" stop-color="#dcbb78"/><stop offset="1" stop-color="#a98240"/></linearGradient>
+      <linearGradient id="gGoldD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8975a"/><stop offset="1" stop-color="#6e5326"/></linearGradient>
+      <linearGradient id="gRed2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0222a"/><stop offset="1" stop-color="#8f0d14"/></linearGradient>
+      <radialGradient id="gSkin2" cx=".35" cy=".4" r=".8"><stop offset="0" stop-color="#f7cfb5"/><stop offset="1" stop-color="#e3a98b"/></radialGradient>
+      <radialGradient id="gNose" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff2a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a1f" stop-opacity="0"/></radialGradient>
     </defs>
-    <g id="sg">
-      <!-- braço de trás (mais escuro) -->
-      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M268,-56 L138,-32 L-8,-64" stroke="#8f0d14" stroke-width="50"/>
-        <path d="M60,-48 L26,-58" stroke="#ece5d6" stroke-width="60"/>
-      </g>
-      <g transform="translate(52,0)">
-      <!-- pernas -->
-      <g id="legB">
-        <path d="M335,225 L395,425 L350,640" stroke="#9c0f17" stroke-width="92" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M330,660 q-6,-34 24,-40 l30,2 q50,6 58,40 q4,26 -28,28 l-90,0 q-20,0 -20,-18z" fill="#17120e"/>
-        <rect x="318" y="598" width="86" height="34" rx="14" fill="#ece5d6" transform="rotate(-4 360 615)"/>
-      </g>
-      <g id="legF">
-        <path d="M320,225 L262,425 L188,632" stroke="#c8141c" stroke-width="96" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M120,660 q-4,-36 32,-42 l50,0 q40,6 44,40 q2,26 -26,28 l-84,0 q-16,0 -16,-26z" fill="#17120e"/>
-        <rect x="150" y="598" width="92" height="34" rx="14" fill="#f6f1e8" transform="rotate(-8 196 615)"/>
-      </g>
-      <!-- tronco -->
-      <g id="torso">
-        <path d="M332,222 L226,-34" stroke="url(#gRed)" stroke-width="222" stroke-linecap="round"/>
-        <ellipse cx="252" cy="118" rx="122" ry="132" fill="#d3171f" transform="rotate(-8 252 118)"/>
-        <path d="M232,258 L129,8" stroke="#f6f1e8" stroke-width="36" stroke-linecap="round"/>
-        <path d="M332,222 L433,176 M332,222 L231,262" stroke="none"/>
-        <path d="M231,262 L436,180" stroke="#f6f1e8" stroke-width="52" stroke-linecap="round"/>
-        <path d="M176,168 L404,72" stroke="#17120e" stroke-width="46" stroke-linecap="butt"/>
-        <g transform="translate(196,160) rotate(-23)"><rect x="-34" y="-34" width="68" height="68" rx="12" fill="url(#gGold)"/><rect x="-17" y="-17" width="34" height="34" rx="6" fill="#17120e"/></g>
-      </g>
-      <!-- cabeça -->
-      <g id="head">
-        <circle cx="136" cy="-176" r="74" fill="url(#gSkin)"/>
-        <ellipse cx="146" cy="-96" rx="104" ry="92" fill="#f6f1e8"/>
-        <ellipse cx="108" cy="-70" rx="58" ry="64" fill="#fff"/>
-        <path d="M44,-154 q48,-30 100,-16" stroke="#f6f1e8" stroke-width="26" stroke-linecap="round" fill="none"/>
-        <circle cx="52" cy="-176" r="20" fill="#eba98d"/>
-        <ellipse cx="78" cy="-150" rx="22" ry="12" fill="#ec8c86" opacity=".7"/>
-        <path d="M82,-204 q16,-14 32,0" stroke="#1d1712" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <path d="M76,-216 q26,-16 58,-8" stroke="#f6f1e8" stroke-width="14" stroke-linecap="round" fill="none"/>
-        <path d="M66,-118 q-6,-26 18,-28 q22,-2 40,4 q-10,30 -58,24z" fill="#fff"/>
-        <path d="M58,-104 q30,14 66,6" stroke="#d9cfbe" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path d="M62,-226 C60,-306 196,-338 300,-292 C346,-272 380,-236 378,-196 C340,-236 296,-244 224,-236 Z" fill="#c8141c"/>
-        <path d="M60,-226 C140,-262 216,-252 304,-244 C330,-240 354,-224 372,-204" stroke="#8f0d14" stroke-width="10" fill="none" opacity=".45" stroke-linecap="round"/>
-        <path d="M54,-214 Q150,-250 234,-236" stroke="#f6f1e8" stroke-width="44" stroke-linecap="round" fill="none"/>
-        <circle cx="380" cy="-186" r="30" fill="#fff"/>
-        <circle cx="372" cy="-192" r="14" fill="#fff" opacity=".7"/>
-      </g>
-      </g>
-      <!-- cortina presa nas mãos -->
-      <ellipse cx="10" cy="-30" rx="62" ry="92" fill="url(#gBunch)"/>
-      <!-- braço da frente -->
-      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M257,-22 L132,40 L6,4" stroke="#c8141c" stroke-width="56"/>
-        <path d="M62,24 L32,10" stroke="#f6f1e8" stroke-width="66"/>
-      </g>
-      <circle cx="-6" cy="2" r="42" fill="#fbfaf6"/>
-      <path d="M-30,-14 q22,-14 44,2 M-34,6 q26,-8 48,6" stroke="#dcd3c2" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <circle cx="-12" cy="-60" r="38" fill="#f6f1e8"/>
-    </g>
+    <g id="ass"></g>
   </svg>
 </div>
 
@@ -130,73 +74,69 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
   const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   /* =========================================================
-     Cortina — calculada por pixel (pregas que convergem nas mãos)
+     Trenó do Papai Noel — passa uma única vez, da esquerda para a direita
      ========================================================= */
-  const cur = document.getElementById('cur'), cc = cur.getContext('2d');
-  const CW = cur.width, CH = cur.height, K = W / CW;
-  const img = cc.createImageData(CW, CH), D = img.data;
-  const HY = 1150, DENT = 340, R = 560, P = 9.5, SHW = 80;
-  // posição X das mãos ao longo do tempo (puxões iniciais e arrasto)
-  const KEYS = [[0, 1520], [0.55, 1520], [0.95, 1445], [1.25, 1488], [1.65, 1372], [1.95, 1420], [2.45, 960], [3.3, 330], [4.05, -60], [4.9, -720]];
-  const handsX = t => {
-    if (t <= KEYS[0][0]) return KEYS[0][1];
-    for (let i = 1; i < KEYS.length; i++) {
-      if (t <= KEYS[i][0]) { const [t0, x0] = KEYS[i - 1], [t1, x1] = KEYS[i]; return x0 + (x1 - x0) * easeIO((t - t0) / (t1 - t0)); }
-    }
-    return KEYS[KEYS.length - 1][1];
+  const ass = document.getElementById('ass');
+  const SC = .88, T0 = .3, T1 = 4.1, CX0 = -570, CX1 = 1740;
+  const leg = (hx, dark) => `<g class="lg"><path d="M${hx},16 L${hx + 5},62 L${hx - 3},100" stroke="${dark ? '#9b7c3f' : '#dcbb78'}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="${hx - 4}" cy="102" rx="9" ry="5.5" fill="${dark ? '#4c3a18' : '#8c6a2c'}"/></g>`;
+  const antler = (dx, dy, col, w) => `<g transform="translate(${dx},${dy})" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"><path d="M100,-82 C96,-122 78,-150 46,-168"/><path d="M94,-118 L118,-140"/><path d="M80,-142 L98,-170"/><path d="M66,-157 L40,-150"/></g>`;
+  const reindeer = lead => `<g class="rd">
+    ${leg(-46, true)}${leg(40, true)}
+    ${antler(-15, -3, '#a98240', 5)}
+    <ellipse cx="0" cy="0" rx="72" ry="34" fill="url(#gGoldV)"/>
+    <path d="M-30,-30 Q0,-42 30,-30" stroke="#8c6a2c" stroke-width="4" fill="none" opacity=".7"/>
+    <path d="M38,-18 C62,-30 80,-52 92,-70 L112,-60 C98,-40 84,-14 66,14 Z" fill="url(#gGoldV)"/>
+    <ellipse cx="106" cy="-66" rx="24" ry="14" transform="rotate(28 106 -66)" fill="url(#gGoldV)"/>
+    <ellipse cx="127" cy="-55" rx="17" ry="11" transform="rotate(28 127 -55)" fill="url(#gGoldV)"/>
+    <path d="M96,-80 L86,-102 L110,-86 Z" fill="url(#gGoldV)"/>
+    <circle cx="113" cy="-69" r="3" fill="#1a1307"/>
+    <ellipse cx="-72" cy="-8" rx="11" ry="8" fill="url(#gGoldV)"/>
+    ${leg(-46, false)}${leg(40, false)}
+    ${antler(0, 0, '#f1dca2', 6)}
+    <circle cx="70" cy="-34" r="5" fill="#d3171f"/>
+    ${lead ? '<circle class="nose" cx="141" cy="-51" r="28" fill="url(#gNose)"/><circle cx="141" cy="-51" r="7.5" fill="#ff3b30"/>' : ''}
+  </g>`;
+  const sleigh = `<g transform="translate(-960,22)">
+    <ellipse cx="-150" cy="-46" rx="50" ry="58" fill="#c9a36b"/><path d="M-176,-92 q26,-14 52,0" stroke="#8c6a2c" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="-112" y="-72" width="40" height="36" rx="4" fill="#d3171f"/><rect x="-96" y="-72" width="8" height="36" fill="url(#gGoldV)"/>
+    <rect x="-196" y="-104" width="34" height="30" rx="4" fill="url(#gGoldV)"/><rect x="-182" y="-104" width="7" height="30" fill="#d3171f"/>
+    <path d="M-20,-8 L-30,-108" stroke="url(#gRed2)" stroke-width="80" stroke-linecap="round"/>
+    <circle cx="-26" cy="-152" r="34" fill="url(#gSkin2)"/>
+    <ellipse cx="-4" cy="-132" rx="31" ry="28" fill="#f6f1e8"/><ellipse cx="-2" cy="-146" rx="22" ry="9" fill="#fff" transform="rotate(10 -2 -146)"/>
+    <circle cx="6" cy="-156" r="7" fill="#eba98d"/><circle cx="-6" cy="-162" r="2.8" fill="#1a1307"/>
+    <path d="M-58,-172 C-70,-232 -122,-238 -154,-206 C-122,-210 -90,-198 8,-176 Z" fill="#c8141c"/>
+    <path d="M-60,-170 L8,-178" stroke="#f6f1e8" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="-156" cy="-205" r="15" fill="#fff"/>
+    <path d="M-10,-96 L62,-70" stroke="#c8141c" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="68" cy="-68" r="15" fill="#fbfaf6"/>
+    <path d="M-200,108 C-214,80 -178,70 -150,98 L118,98 C168,98 192,70 178,38" stroke="url(#gGoldV)" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M-120,98 L-120,54 M58,98 L58,54" stroke="#b08a45" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-195,-30 C-205,50 -160,92 -90,92 L80,92 C140,92 175,60 185,-18 C110,-2 -110,-2 -195,-30 Z" fill="url(#gRed2)"/>
+    <path d="M-195,-30 C-110,-2 110,-2 185,-18" stroke="url(#gGoldV)" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M185,-18 C204,-44 182,-70 160,-60" stroke="url(#gGoldV)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M-150,40 C-60,70 80,70 150,34" stroke="#f1dca2" stroke-width="3" fill="none" opacity=".55"/>
+  </g>`;
+  const RD = [{ x: -600, y: 10, ph: 1.9 }, { x: -400, y: -4, ph: 1.2 }, { x: -200, y: 8, ph: .6 }, { x: 0, y: -10, ph: 0, lead: true }];
+  ass.innerHTML = `<path d="M-892,-48 Q-460,-8 -60,-26" stroke="#e8cf91" stroke-width="2.6" fill="none" opacity=".75"/><path d="M-880,-40 Q-460,12 -50,-8" stroke="#b08a45" stroke-width="2.2" fill="none" opacity=".6"/>` + sleigh + RD.map(r => `<g class="rdw" transform="translate(${r.x},${r.y})">${reindeer(r.lead)}</g>`).join('');
+  const rds = [...ass.querySelectorAll('.rdw')].map((el, i) => ({ el, legs: [...el.querySelectorAll('.lg')], nose: el.querySelector('.nose'), ph: RD[i].ph, y: RD[i].y, x: RD[i].x }));
+  const LEG = [[48, 17, 0], [40, 17, .6], [-52, 17, Math.PI], [-40, 17, Math.PI + .6]]; // [ângulo-base, amplitude, fase]; ordem do markup: fundo-trás, fundo-frente, perto-trás, perto-frente
+  const LEG_HIPS = [-46, 40, -46, 40];
+  const pathAt = t => {
+    const u = clamp((t - T0) / (T1 - T0), 0, 1), e = .78 * u + .22 * easeIO(u);
+    const Cx = CX0 + (CX1 - CX0) * e;
+    const f = tt => { const uu = clamp((tt - T0) / (T1 - T0), 0, 1), ee = .78 * uu + .22 * easeIO(uu); return [CX0 + (CX1 - CX0) * ee, 930 - 170 * Math.sin(Math.PI * Math.pow(uu, .92))]; };
+    const [x0, y0] = f(t - .02), [x1, y1] = f(t + .02);
+    const bob = 9 * Math.sin(t * 2 * Math.PI * 2.4);
+    return { Cx, Cy: f(t)[1] + bob, tilt: Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI * .75 };
   };
-  function drawCurtain(t, Hx) {
-    D.fill(0);
-    const TAU = Math.PI * 2;
-    for (let y = 0; y < CH; y++) {
-      const Y = y * K, g = Math.exp(-Math.pow((Y - HY) / R, 2));
-      const e = Hx - DENT * (1 - g);
-      if (e < -SHW) continue;
-      const amp = .52 + .72 * g;
-      const vgrad = 1 - .42 * Math.pow((Y / Hh - .5) * 2, 2);
-      const sway = .035 * Math.sin(t * 1.7 + Y * .004);
-      const Pr = clamp(P * e / 1000, 2.6, P);          // pregas mais largas quando o tecido se junta (evita moiré)
-      const xmax = Math.min(CW - 1, Math.floor((e + SHW) / K));
-      for (let x = 0; x <= xmax; x++) {
-        const X = x * K, o = (y * CW + x) * 4;
-        if (X < e) {
-          const u = X / Math.max(e, 1);
-          const ph = TAU * (u * Pr + sway);
-          const s = .5 + .5 * Math.cos(ph + .9 * Math.sin(ph * .33 + Y * .0027));
-          let val = .5 + (s - .5) * amp;
-          const edgeD = e - X, rim = Math.exp(-edgeD / 24) * .22;
-          val = clamp(val + rim, 0, 1.15) * vgrad;
-          let r, gg, b;
-          if (Y < 46) {                                   // galão dourado no topo
-            const gv = clamp(.35 + .65 * s, 0, 1) * (Y > 38 ? .45 : 1);
-            r = 120 + 128 * gv; gg = 88 + 120 * gv; b = 32 + 100 * gv;
-          } else {
-            const hi = Math.max(0, val - .78) * 3.2;
-            r = 36 + 190 * val + 70 * hi; gg = 1 + 22 * val + 70 * hi; b = 4 + 26 * val + 60 * hi;
-          }
-          D[o] = r; D[o + 1] = gg; D[o + 2] = b;
-          D[o + 3] = clamp((e - X) / K * 1.2, 0, 1) * 255;
-        } else {
-          const dd = (X - e) / SHW, a = .62 * Math.pow(1 - dd, 2.2);
-          D[o + 3] = a * 255;
-        }
-      }
-    }
-    cc.putImageData(img, 0, 0);
-  }
-
-  /* =========================================================
-     Papai Noel
-     ========================================================= */
-  const sg = document.getElementById('sg'), legF = document.getElementById('legF'), legB = document.getElementById('legB'), torso = document.getElementById('torso'), head = document.getElementById('head');
-  function placeSanta(t, Hx) {
-    const walk = Math.sin(t * 7.2);
-    const strain = t < 2.2 ? Math.sin(t * 9) * .6 : 0;
-    legF.setAttribute('transform', `rotate(${(walk * 10).toFixed(2)} 326 225)`);
-    legB.setAttribute('transform', `rotate(${(-walk * 10).toFixed(2)} 330 225)`);
-    head.setAttribute('transform', `rotate(${(Math.sin(t * 7.2 + .6) * 1.6 + strain).toFixed(2)} 190 -40)`);
-    const bob = Math.abs(walk) * -7;
-    sg.setAttribute('transform', `translate(${Hx.toFixed(1)},${(HY + bob).toFixed(1)}) scale(.74)`);
+  const wing = 2 * Math.PI * 2.4;
+  function placeFly(t, P) {
+    ass.setAttribute('transform', `translate(${P.Cx.toFixed(1)},${P.Cy.toFixed(1)}) rotate(${P.tilt.toFixed(2)}) scale(${SC}) translate(450,0)`);
+    rds.forEach(r => {
+      r.el.setAttribute('transform', `translate(${r.x},${(r.y + 7 * Math.sin(wing * t + r.ph)).toFixed(1)})`);
+      r.legs.forEach((g, k) => { const [base, amp, ph] = LEG[k]; g.setAttribute('transform', `rotate(${(base + amp * Math.sin(wing * t + r.ph + ph)).toFixed(1)} ${LEG_HIPS[k]} 16)`); });
+      if (r.nose) r.nose.setAttribute('opacity', (.7 + .3 * Math.sin(t * 6)).toFixed(2));
+    });
   }
 
   /* =========================================================
@@ -227,6 +167,8 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
   const bokeh = Array.from({ length: 16 }, () => ({ x: rnd() * W, y: rnd() * 1500, r: 40 + rnd() * 90, a: .03 + rnd() * .05, ph: rnd() * 6.28, f: .1 + rnd() * .2 }));
   const burst = (n, seed) => { const r = mulberry(seed); return Array.from({ length: n }, () => { const a = r() * 6.283, v = 140 + r() * 360; return { vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, r: 1.5 + r() * 3.2, hue: r() }; }); };
   const B1 = burst(70, 11), B2 = burst(90, 29);
+  const STARS = Array.from({ length: 90 }, () => ({ x: rnd() * W, y: rnd() * 1500, r: .6 + rnd() * 1.4, ph: rnd() * 6.28, f: .6 + rnd() * 1.6 }));
+  const TRAIL_RATE = 120, TRAIL = Array.from({ length: Math.ceil((T1 - T0 + .25) * TRAIL_RATE) }, () => ({ ox: rnd(), oy: rnd() - .5, vx: 20 + rnd() * 60, vy: 18 + rnd() * 70, r: 1.3 + rnd() * 3, big: rnd() < .26, ph: rnd() * 6.28, hue: rnd() }));
 
   const bauble = (ctx, x, y, r, red, a = 1) => {
     ctx.save(); ctx.globalAlpha = a;
@@ -251,7 +193,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
       bc.fillStyle = g; bc.beginPath(); bc.arc(x, y, b.r, 0, 6.2832); bc.fill();
     });
     // árvore de números
-    const tb = clamp((t - 3.5) / 2.6, 0, 1);       // progresso do "acender"
+    const tb = clamp((t - 4.0) / 2.2, 0, 1);       // progresso do "acender"
     bc.textAlign = 'center'; bc.textBaseline = 'middle';
     glyphs.forEach(g => {
       const lit = clamp((tb - g.order * .78) / .22, 0, 1);
@@ -295,11 +237,27 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 
   function drawFront(t) {
     fc.clearRect(0, 0, W, Hh);
+    // estrelas (fundo preto)
+    STARS.forEach(st => { const a = (.25 + .5 * (.5 + .5 * Math.sin(t * st.f + st.ph))) * clamp(t / .8, 0, 1); fc.fillStyle = `rgba(255,244,214,${a})`; fc.beginPath(); fc.arc(st.x, st.y, st.r, 0, 6.2832); fc.fill(); });
+    // rastro dourado do trenó
+    for (let k = 0; k < TRAIL.length; k++) {
+      const tk = T0 + k / TRAIL_RATE, age = t - tk;
+      if (age < 0) break; if (age > 1.9) continue;
+      const q = TRAIL[k], P = pathAt(tk);
+      const px = P.Cx + (-650 + q.ox * 1240) * SC, py = P.Cy + q.oy * 110 * SC + 20;
+      const x = px - q.vx * age + Math.sin(age * 3 + q.ph) * 6, y = py + q.vy * age * (.6 + .4 * age);
+      const a = Math.min(1, 1.35 * Math.pow(1 - age / 1.9, 1.4)) * (.55 + .45 * Math.sin(t * 9 + q.ph));
+      if (q.big) { const g = fc.createRadialGradient(x, y, 0, x, y, 14); g.addColorStop(0, `rgba(255,236,170,${a * .8})`); g.addColorStop(1, 'rgba(255,236,170,0)'); fc.fillStyle = g; fc.beginPath(); fc.arc(x, y, 14, 0, 6.2832); fc.fill(); }
+      fc.fillStyle = q.hue < .6 ? `rgba(240,212,140,${a})` : `rgba(255,248,226,${a})`;
+      fc.beginPath(); fc.arc(x, y, q.r * (1 - age / 1.9 * .4), 0, 6.2832); fc.fill();
+    }
     // neve
+    fc.save(); fc.globalAlpha = clamp((t - .6) / 1.2, 0, 1);
     flakes.forEach(f => {
       const y = ((f.y + f.v * t) % 2000) - 40, x = f.x + Math.sin(t * f.f + f.ph) * f.sw;
       fc.fillStyle = `rgba(255,250,238,${f.a})`; fc.beginPath(); fc.arc(x, y, f.r, 0, 6.2832); fc.fill();
     });
+    fc.restore();
     // faíscas: título (5.5 s) e final (14.1 s)
     const sparkle = (B, t0, ox, oy, life) => {
       const tt = t - t0; if (tt < 0 || tt > life) return;
@@ -320,15 +278,16 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
   const logo = document.getElementById('logo'), glow = document.getElementById('glow');
   const TL = [['h1', 5.46], ['sub', 6.95], ['tag', 8.15], ['foot', 9.35]].map(([id, t]) => [document.getElementById(id), t]);
 
+  const bgEl = document.getElementById('bg'), fly = document.getElementById('fly');
   function render(t) {
-    const Hx = handsX(t);
-    drawCurtain(t, Hx);
-    placeSanta(t, Hx);
+    const P = pathAt(t);
+    placeFly(t, P);
     drawBack(t); drawFront(t);
-    logo.style.opacity = clamp(.4 + t * 1.2, .4, 1);
-    glow.style.opacity = .75 + .25 * Math.sin(t * 1.1);
+    const A = easeIO((t - 3.3) / 1.3);              // a cena aparece depois que o trenó passa
+    bgEl.style.opacity = A; back.style.opacity = A; logo.style.opacity = A;
+    glow.style.opacity = A * (.75 + .25 * Math.sin(t * 1.1));
     TL.forEach(([el, T]) => el.classList.toggle('on', t >= T));
-    document.getElementById('santa').style.display = Hx < -420 ? 'none' : '';
+    fly.style.display = (t < T0 - .3 || t > T1 + .5) ? 'none' : '';
   }
 
   window.__END = END;
