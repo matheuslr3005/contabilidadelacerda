@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lacerda — Natal (Reels 1080×1920)</title>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;src:url(../assets/fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../assets/fonts/instrument-serif-italic.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:200 800;src:url(../assets/fonts/manrope.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#f4eee2}
+body.seek *{transition:none!important}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 30%,#1a1408 0%,#0b0906 55%,#000 100%);opacity:0}
+#glow{opacity:0;position:absolute;left:50%;top:60px;width:1200px;height:1200px;margin-left:-600px;background:radial-gradient(closest-side,rgba(217,183,114,.20),rgba(217,183,114,.06) 55%,transparent);}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#logo{opacity:0;position:absolute;left:50%;top:62px;width:196px;margin-left:-98px;filter:drop-shadow(0 0 30px rgba(217,183,114,.38))}
+
+#txt{position:absolute;left:0;top:0;width:1080px;text-align:center}
+.g{font-style:italic;color:transparent;background:linear-gradient(115deg,#f9edc7,#dcbb78 40%,#b08a45 65%,#efd79c);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+#h1{position:absolute;left:0;width:100%;top:716px;font-family:"Instrument Serif",serif;font-weight:400;font-size:158px;line-height:1;letter-spacing:-.025em}
+#h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .16em;margin:0 -.1em -.16em}
+#h1 .w>span{display:inline-block;transform:translateY(115%) rotate(3deg)}
+#h1.on .w>span{transform:none;transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
+#h1.on .w:nth-child(2)>span{transition-delay:.28s}
+#sub,#tag,#foot{position:absolute;left:0;width:100%;opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+#sub.on,#tag.on,#foot.on{opacity:1;transform:none}
+#sub{top:886px;padding:0 150px;font-size:27px;line-height:1.5;color:#cfc6b4}
+#tag{top:1000px;padding:0 140px;font-size:18px;font-weight:700;letter-spacing:.27em;text-transform:uppercase;color:#d9b772;line-height:1.7}
+#foot{top:1092px}
+#foot i{display:block;width:96px;height:1px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,#d9b772,transparent)}
+#foot em{display:block;font-family:"Instrument Serif",serif;font-size:40px;line-height:1.1;color:#f4eee2}
+#foot span{display:block;margin-top:10px;font-size:17px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8d8576}
+#foot b{display:block;margin-top:6px;font-size:22px;font-weight:600;letter-spacing:.03em;color:#d9b772}
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="glow"></div>
+  <canvas id="back" width="2160" height="2700"></canvas>
+  <img id="logo" src="../assets/img/logo.webp" alt="Lacerda Contabilidade">
+  <div id="txt">
+    <h1 id="h1"><span class="w"><span>Feliz</span></span> <span class="w"><span class="g">Natal</span></span></h1>
+    <p id="sub">Que as boas energias desta época encham de paz, saúde e prosperidade a sua casa e o seu negócio.</p>
+    <p id="tag">Boas festas e um 2027 de grandes conquistas</p>
+    <div id="foot"><i></i><em>Obrigado por confiar em nós.</em><span>Lacerda Contabilidade · Canoas — RS</span><b>contabilidadelacerda.com.br</b></div>
+  </div>
+  <canvas id="front" width="2160" height="2700"></canvas>
+
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const END = 16.4;
+  const W = 1080, Hh = 1350;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = x => x * x * (3 - 2 * x);
+  const easeIO = x => .5 - .5 * Math.cos(Math.PI * clamp(x, 0, 1));
+  const easeOut = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  /* =========================================================
+     Cena: árvore de números, bolas, neve, brilhos
+     ========================================================= */
+  const back = document.getElementById('back'), bc = back.getContext('2d');
+  const front = document.getElementById('front'), fc = front.getContext('2d');
+  bc.scale(2, 2); fc.scale(2, 2);
+  const rnd = mulberry(20261224);
+  const GL = '0123456789%$+=×÷R'.split('');
+  const F = .77, TOP0 = 292, TREEH = 392, CX = 540;
+  const TIERS = [{ top: 438, h: 150, w0: 52, w1: 140 }, { top: 540, h: 170, w0: 92, w1: 205 }, { top: 654, h: 180, w0: 128, w1: 268 }, { top: 772, h: 160, w0: 168, w1: 330 }].map(T => ({ top: TOP0 + (T.top - 430) * F, h: T.h * F, w0: T.w0 * F, w1: T.w1 * F }));
+  const glyphs = [];
+  for (let y = TOP0 + 5; y < TOP0 + TREEH; y += 19.5) {
+    let tier = null;
+    for (const T of TIERS) if (y >= T.top && y <= T.top + T.h) tier = T;
+    if (!tier) continue;
+    const w = tier.w0 + (tier.w1 - tier.w0) * ((y - tier.top) / tier.h);
+    for (let x = -w; x <= w; x += 23.5) {
+      const xx = CX + x + (rnd() - .5) * 8, yy = y + (rnd() - .5) * 8;
+      glyphs.push({ x: xx, y: yy, ch: GL[(rnd() * GL.length) | 0], sz: 16.5 + rnd() * 6.5, ph: rnd() * 6.28, f: .5 + rnd() * .9, order: clamp((y - TOP0) / TREEH * .8 + rnd() * .2, 0, 1), edge: Math.abs(x) > w - 34 });
+    }
+  }
+  const baubles = [];
+  for (let i = 0; i < 26; i++) { const g = glyphs[(rnd() * glyphs.length) | 0]; baubles.push({ x: g.x, y: g.y, r: 6.5 + rnd() * 4, red: rnd() < .45, ph: rnd() * 6.28, order: g.order }); }
+  const HANG = [{ x: 78, len: 190, r: 34, ph: .2, red: true }, { x: 160, len: 320, r: 27, ph: 1.7, red: false }, { x: 920, len: 270, r: 30, ph: 2.6, red: false }, { x: 1002, len: 150, r: 38, ph: 4.1, red: true }];
+  const flakes = Array.from({ length: 150 }, () => ({ x: rnd() * W, y: rnd() * 1400, v: 40 + rnd() * 90, r: 1.4 + rnd() * 3.2, a: .3 + rnd() * .6, sw: 10 + rnd() * 30, ph: rnd() * 6.28, f: .3 + rnd() * .7 }));
+  const bokeh = Array.from({ length: 16 }, () => ({ x: rnd() * W, y: rnd() * 1100, r: 40 + rnd() * 90, a: .03 + rnd() * .05, ph: rnd() * 6.28, f: .1 + rnd() * .2 }));
+  const burst = (n, seed) => { const r = mulberry(seed); return Array.from({ length: n }, () => { const a = r() * 6.283, v = 140 + r() * 360; return { vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, r: 1.5 + r() * 3.2, hue: r() }; }); };
+  const B1 = burst(70, 11), B2 = burst(90, 29);
+
+  const bauble = (ctx, x, y, r, red, a = 1) => {
+    ctx.save(); ctx.globalAlpha = a;
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    if (red) { g.addColorStop(0, '#ff6a63'); g.addColorStop(.5, '#d3171f'); g.addColorStop(1, '#7a0a10'); }
+    else { g.addColorStop(0, '#fff3cf'); g.addColorStop(.45, '#dcbb78'); g.addColorStop(1, '#8c6a2c'); }
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    ctx.restore();
+  };
+  const star = (ctx, x, y, R1, R2, rot) => {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const a = rot + i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? R2 : R1; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    ctx.closePath();
+  };
+
+  function drawBack(t) {
+    bc.clearRect(0, 0, W, Hh);
+    // bokeh
+    bokeh.forEach(b => {
+      const x = b.x + Math.sin(t * b.f + b.ph) * 30, y = b.y + Math.cos(t * b.f * .8 + b.ph) * 22;
+      const g = bc.createRadialGradient(x, y, 0, x, y, b.r); g.addColorStop(0, `rgba(240,214,150,${b.a})`); g.addColorStop(1, 'rgba(240,214,150,0)');
+      bc.fillStyle = g; bc.beginPath(); bc.arc(x, y, b.r, 0, 6.2832); bc.fill();
+    });
+    // árvore de números
+    const tb = clamp((t - 4.0) / 2.2, 0, 1);       // progresso do "acender"
+    bc.textAlign = 'center'; bc.textBaseline = 'middle';
+    glyphs.forEach(g => {
+      const lit = clamp((tb - g.order * .78) / .22, 0, 1);
+      const tw = .5 + .5 * Math.sin(t * g.f * 2.4 + g.ph);
+      const a = .16 + lit * (.38 + .5 * tw * (g.edge ? 1 : .7));
+      const pop = 1 + (lit > 0 && lit < 1 ? .5 * Math.sin(lit * 3.14) : 0);
+      bc.font = `700 ${(g.sz * pop).toFixed(1)}px Manrope`;
+      bc.fillStyle = lit > .98 && g.edge && tw > .8 ? `rgba(255,243,210,${a})` : `rgba(222,190,118,${a})`;
+      bc.fillText(g.ch, g.x, g.y);
+    });
+    // tronco
+    // bolinhas
+    baubles.forEach(b => {
+      const lit = clamp((tb - b.order * .78 - .1) / .2, 0, 1); if (lit <= 0) return;
+      const tw = .75 + .25 * Math.sin(t * 2 + b.ph);
+      bc.save(); bc.shadowColor = b.red ? 'rgba(255,80,70,.8)' : 'rgba(240,210,140,.9)'; bc.shadowBlur = 16 * tw;
+      bauble(bc, b.x, b.y, b.r * (.4 + .6 * easeOut(lit)), b.red, lit); bc.restore();
+    });
+    // estrela
+    const st = easeOut((t - 5.0) / .9);
+    if (st > 0) {
+      const sx = CX, sy = TOP0 - 20, pulse = .85 + .15 * Math.sin(t * 3);
+      const gl = bc.createRadialGradient(sx, sy, 0, sx, sy, 108 * st); gl.addColorStop(0, `rgba(255,236,170,${.55 * pulse})`); gl.addColorStop(1, 'rgba(255,236,170,0)');
+      bc.fillStyle = gl; bc.beginPath(); bc.arc(sx, sy, 108 * st, 0, 6.2832); bc.fill();
+      bc.save(); bc.translate(sx, sy); bc.scale(st, st); bc.translate(-sx, -sy);
+      const sgd = bc.createLinearGradient(sx - 44, sy - 44, sx + 44, sy + 44); sgd.addColorStop(0, '#fff3cf'); sgd.addColorStop(.5, '#dcbb78'); sgd.addColorStop(1, '#b08a45');
+      bc.fillStyle = sgd; star(bc, sx, sy, 38, 16.5, Math.sin(t * .8) * .06); bc.fill();
+      bc.strokeStyle = `rgba(255,243,210,${.5 * pulse})`; bc.lineWidth = 2;
+      for (let i = 0; i < 4; i++) { const a = t * .5 + i * Math.PI / 2; bc.beginPath(); bc.moveTo(sx + Math.cos(a) * 50, sy + Math.sin(a) * 50); bc.lineTo(sx + Math.cos(a) * (66 + 10 * Math.sin(t * 3 + i)), sy + Math.sin(a) * (66 + 10 * Math.sin(t * 3 + i))); bc.stroke(); }
+      bc.restore();
+    }
+    // bolas penduradas
+    HANG.forEach(h => {
+      const ang = .09 * Math.sin(t * 1.3 + h.ph) + .02 * Math.sin(t * 2.9 + h.ph), bx = h.x + Math.sin(ang) * h.len, by = Math.cos(ang) * h.len;
+      bc.strokeStyle = 'rgba(222,190,118,.55)'; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(h.x, 0); bc.lineTo(bx, by - h.r); bc.stroke();
+      bc.save(); bc.shadowColor = h.red ? 'rgba(255,80,70,.55)' : 'rgba(240,210,140,.6)'; bc.shadowBlur = 24;
+      bc.fillStyle = '#b08a45'; bc.fillRect(bx - 9, by - h.r - 10, 18, 12);
+      bauble(bc, bx, by, h.r, h.red); bc.restore();
+    });
+  }
+
+  const STARS = Array.from({ length: 70 }, () => ({ x: rnd() * W, y: rnd() * 1000, r: .6 + rnd() * 1.4, ph: rnd() * 6.28 }));
+  function drawFront() {
+    fc.clearRect(0, 0, W, Hh);
+    STARS.forEach(st => { fc.fillStyle = `rgba(255,244,214,${.3 + .35 * (.5 + .5 * Math.sin(st.ph * 3))})`; fc.beginPath(); fc.arc(st.x, st.y, st.r, 0, 6.2832); fc.fill(); });
+    flakes.forEach(f => {
+      const y = ((f.y + f.v * 5) % 1400) - 20, x = f.x + Math.sin(f.ph) * f.sw;
+      const inText = y > 690 && y < 1260 && x > 160 && x < 920;   // sem flocos grandes por cima do texto
+      if (inText && f.r > 1.9) return;
+      fc.fillStyle = `rgba(255,250,238,${inText ? f.a * .6 : f.a})`; fc.beginPath(); fc.arc(x, y, f.r, 0, 6.2832); fc.fill();
+    });
+  }
+  const logo = document.getElementById('logo'), glow = document.getElementById('glow'), bgEl = document.getElementById('bg');
+  document.querySelectorAll('#h1,#sub,#tag,#foot').forEach(el => el.classList.add('on'));
+  document.body.classList.add('seek');
+  drawBack(12); drawFront();     // t=12 s: instante final do vídeo (árvore toda acesa)
+  bgEl.style.opacity = 1; logo.style.opacity = 1; glow.style.opacity = 1; glow.style.top = '-60px';
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

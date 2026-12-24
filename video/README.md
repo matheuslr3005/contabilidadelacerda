@@ -30,4 +30,6 @@ python3 video/natal_trilha.py natal.wav 16.4          # trilha original ("We Wis
 ffmpeg -i natal.wav -af "loudnorm=I=-14.5:TP=-1.5:LRA=9:linear=true,volume=0.25" -ar 48000 natal_n.wav   # volume=0.25 -> música bem baixinha de fundo
 PAGE=natal.html node video/render.js natal_n.wav video/natal-lacerda-reels.mp4 30 2
 ```
+Post estático do feed (4:5): `video/natal-post.html` → `node postshot` (ver abaixo) gera `natal-post-feed.png`.
+
 Para pré-visualizar um instante: abra `natal.html` e rode `__seek(4.5)` no console.
